@@ -1,0 +1,1 @@
+{"version":3,"file":"responseQuery.d.ts","sourceRoot":"","sources":["../../src/services/responseQuery.ts"],"names":[],"mappings":"AASA,eAAO,MAAM,cAAc,GAAU,UAAU,MAAM,EAAE,QAAQ,GAAG,EAAE,OAAO,GAAG,gCAiB7E,CAAC;AAGF,eAAO,MAAM,aAAa,GAAU,SAAS,GAAG,EAAE,SAAS,GAAG,EAAE,OAAO,GAAG,EAAE,QAAQ,GAAG,gCA6CtF,CAAC;AAEF,eAAO,MAAM,aAAa,GAAU,OAAO,GAAG,gCAU7C,CAAC"}
