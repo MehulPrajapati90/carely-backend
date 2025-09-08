@@ -32,7 +32,7 @@ export const initialChatWithTitle = async(userId: any, title: any)=>{
         role: 'model',
         parts: [
           {
-            text: `Hello This BiblioSage, Ask any thing you want!`,
+            text: `Hello This is Carely, Ask any thing you want!`,
           },
         ],
       },

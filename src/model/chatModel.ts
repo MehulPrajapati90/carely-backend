@@ -1,16 +1,15 @@
 import { model, Schema } from "mongoose";
 
 const chatSchema = new Schema({
-    userId:{
+    userId: {
         type: Schema.Types.ObjectId,
         ref: "user",
     },
-    title:{
+    title: {
         type: String,
         required: true,
-        unique: true,
-        default: 'general',
-        trim: true
+        default: "general",
+        trim: true,
     },
     chatHistory: {
         type: [
@@ -19,7 +18,7 @@ const chatSchema = new Schema({
                 role: {
                     type: String,
                     default: "user",
-                    enum: ["user", "model"] 
+                    enum: ["user", "model"]
                 },
                 parts: [{
                     _id: false,
@@ -38,6 +37,8 @@ const chatSchema = new Schema({
 }, {
     timestamps: true
 })
+
+chatSchema.index({ userId: 1, title: 1 }, { unique: true });
 
 const chatModel = model('chat', chatSchema);
 export default chatModel;

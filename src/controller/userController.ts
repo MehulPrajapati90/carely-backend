@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import userModel from "../model/userModel.js";
 import { z } from "zod";
 import type { Request, Response } from "express";
+import { createInitialChat } from "../services/createChatService.js";
 
 const RegisterSchema = z.object({
     userName: z.string().min(1, "Username is required"),
@@ -69,6 +70,8 @@ export const register = async (req: Request, res: Response) => {
             process.env.JWT_KEY || '',
             { expiresIn: "24h" }
         );
+
+        const createChat = await createInitialChat(user._id);
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -262,7 +265,9 @@ export const getUser = async (req: Request, res: Response) => {
             user: {
                 _id: user._id,
                 userName: user.userName,
-                emailId: user.emailId
+                emailId: user.emailId,
+                image:  user.profileImage,
+                role: user.role
             }
         })
     } catch (e: any) {

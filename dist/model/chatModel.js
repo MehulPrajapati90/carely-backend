@@ -7,9 +7,8 @@ const chatSchema = new Schema({
     title: {
         type: String,
         required: true,
-        unique: true,
-        default: 'general',
-        trim: true
+        default: "general",
+        trim: true,
     },
     chatHistory: {
         type: [
@@ -37,6 +36,7 @@ const chatSchema = new Schema({
 }, {
     timestamps: true
 });
+chatSchema.index({ userId: 1, title: 1 }, { unique: true });
 const chatModel = model('chat', chatSchema);
 export default chatModel;
 //# sourceMappingURL=chatModel.js.map

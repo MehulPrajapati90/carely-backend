@@ -4,6 +4,6 @@ import { adminMiddleware } from "../middleware/adminMiddleware.js";
 import { CreateCampaign, getAllCampaign } from "../controller/campaignController.js";
 const CampaignRouter = Router();
 CampaignRouter.get('/get', userMiddleware, getAllCampaign);
-CampaignRouter.get('/create', userMiddleware, adminMiddleware, CreateCampaign);
+CampaignRouter.post('/create', userMiddleware, adminMiddleware, CreateCampaign);
 export default CampaignRouter;
 //# sourceMappingURL=campaignRouter.js.map

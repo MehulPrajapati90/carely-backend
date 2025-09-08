@@ -6,20 +6,25 @@ const CampaignSchema = z.object({
     title: z.string().min(2, "Minimum it should be of 2 character!"),
     image: z.string(),
     description: z.string(),
-    link: z.string()
+    link: z.string(),
+    category: z.string()
 })
 
 type CampaignInput = z.infer<typeof CampaignSchema>
 
 export const CreateCampaign = async (req: Request, res: Response) => {
     try {
-        const { title, image, description, link } : CampaignInput = CampaignSchema.parse(req.body);
+        const { title, image, description, link, category } : CampaignInput = CampaignSchema.parse(req.body);
+        // @ts-ignore
+        const userId = req.userId;
 
         const response = await campaignModel.create({
             title: title,
+            userId: userId,
             image: image,
             description: description,
-            link: link
+            link: link,
+            category: category
         })
 
         res.status(200).json({

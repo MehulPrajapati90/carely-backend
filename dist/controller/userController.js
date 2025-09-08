@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import userModel from "../model/userModel.js";
 import { z } from "zod";
+import { createInitialChat } from "../services/createChatService.js";
 const RegisterSchema = z.object({
     userName: z.string().min(1, "Username is required"),
     emailId: z.string().email("Invalid email address"),
@@ -43,6 +44,7 @@ export const register = async (req, res) => {
             role: "user"
         });
         const token = jwt.sign({ _id: user._id, emailId: user.emailId, role: user.role }, process.env.JWT_KEY || '', { expiresIn: "24h" });
+        const createChat = await createInitialChat(user._id);
         res.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", // only secure on prod
@@ -205,7 +207,9 @@ export const getUser = async (req, res) => {
             user: {
                 _id: user._id,
                 userName: user.userName,
-                emailId: user.emailId
+                emailId: user.emailId,
+                image: user.profileImage,
+                role: user.role
             }
         });
     }

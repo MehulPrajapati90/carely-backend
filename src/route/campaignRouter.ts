@@ -6,6 +6,6 @@ import { CreateCampaign, getAllCampaign } from "../controller/campaignController
 const CampaignRouter = Router();
 
 CampaignRouter.get('/get', userMiddleware, getAllCampaign);
-CampaignRouter.get('/create', userMiddleware, adminMiddleware, CreateCampaign);
+CampaignRouter.post('/create', userMiddleware, adminMiddleware, CreateCampaign);
 
 export default CampaignRouter;
