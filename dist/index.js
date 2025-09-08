@@ -24,21 +24,22 @@ app.use('/api/v1/chat', chatRouter);
 app.use('/api/v1/mail', mailRouter);
 app.use('/api/v1/campaign', CampaignRouter);
 app.use('/api/v1/image', imageRouter);
-// app.get("/keep-alive", (req, res) => {
-//     res.json({
-//         success: true
-//     });
-// })
-// const keepAlive = async () => {
-//     try {
-//         const { data } = await axios.get(`${process.env.BACKEND_URL}/keep-alive`);
-//     } catch (e) {
-//         console.log('Keep-ALive Ping Failed', e);
-//     }
-// }
-// if(process.env.BACKEND_URL){
-//     setInterval(keepAlive, 1000*14*60);
-// }
+app.get("/keep-alive", (req, res) => {
+    res.json({
+        success: true
+    });
+});
+const keepAlive = async () => {
+    try {
+        const { data } = await axios.get(`${process.env.BACKEND_URL}/keep-alive`);
+    }
+    catch (e) {
+        console.log('Keep-ALive Ping Failed', e);
+    }
+};
+if (process.env.BACKEND_URL) {
+    setInterval(keepAlive, 1000 * 14 * 60);
+}
 const connection = async () => {
     await connectDataBase();
     app.listen(port, () => {
