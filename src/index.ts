@@ -9,6 +9,8 @@ import chatRouter from "./route/chatRoutes.js";
 import mailRouter from "./route/mailRouter.js";
 import CampaignRouter from "./route/campaignRouter.js";
 import imageRouter from "./route/imageRouter.js";
+// @ts-ignore
+import dataRouter from "./route/dataRoutes.js";
 dotenv.config();
 
 const app = express();
@@ -28,6 +30,7 @@ app.use('/api/v1/chat', chatRouter);
 app.use('/api/v1/mail', mailRouter);
 app.use('/api/v1/campaign', CampaignRouter);
 app.use('/api/v1/image', imageRouter);
+app.use('/api/v1/data', dataRouter);
 
 app.get("/keep-alive", (req, res) => {
     res.json({

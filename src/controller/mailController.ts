@@ -18,15 +18,34 @@ const contactSchema = z.object({
   email: z.string().email("Invalid email address"),
 
   phone: z.coerce.number()
-  .int("Phone must be an integer")
-  .refine(num => num.toString().length === 10, {
-    message: "Phone must be exactly 10 digits",
-  }),
+    .int("Phone must be an integer")
+    .refine(num => num.toString().length === 10, {
+      message: "Phone must be exactly 10 digits",
+    }),
 
   message: z.string().max(500, "Message must be at most 500 characters"),
 });
 
-export const mailSender = async (req: Request, res: Response) => {
+const contactSupportSchema = z.object({
+  name: z.string().max(50, "Name must be at most 50 characters"),
+  email: z.string().email("Invalid email address"),
+  phone: z.coerce
+    .number()
+    .int("Phone must be an integer")
+    .refine((num) => num.toString().length === 10, {
+      message: "Phone must be exactly 10 digits",
+    }),
+  message: z.string().max(500, "Message must be at most 500 characters"),
+  issue: z.string().max(500, "Issue must be at most 500 characters"),
+  taboo: z.string().max(500, "Taboo must be at most 500 characters"),
+
+  age: z.coerce.number().max(150, "Age should be below 150!"),
+  gender: z.enum(["male", "female"]),
+  height: z.coerce.number().max(280, "Height must be less than 280cm"),
+  weight: z.coerce.number().max(300, "Weight must be less than 300kg-s"),
+});
+
+export const mailSenderContact = async (req: Request, res: Response) => {
   try {
     const parseResult = contactSchema.safeParse(req.body);
     if (!parseResult.success) {
@@ -44,12 +63,12 @@ export const mailSender = async (req: Request, res: Response) => {
       to: process.env.EMAIL_USER,
       replyTo: email,
       subject: "New Inquiry",
-      text: `You have received a new contact form submission:
+      text: `You have received a new Support form submission:
              \nName: ${name}
              \nEmail: ${email}
              \nPhoneNo: ${phone}
              \nMessage: ${message}`,
-      html: `<p>You have received a new contact form submission:</p>
+      html: `<p>You have received a new Support form submission:</p>
              <ul>
                <li><strong>Name:</strong> ${name}</li>
                <li><strong>Email:</strong> ${email}</li>
@@ -63,6 +82,59 @@ export const mailSender = async (req: Request, res: Response) => {
     res.status(200).json({ success: true, message: 'Message sent successfully!' });
   } catch (error) {
     console.error('Error sending email:', error);
+    res.status(500).json({ success: false, message: 'Failed to send message' });
+  }
+}
+
+export const mailSupport = async (req: Request, res: Response) => {
+  try {
+    const { name, email, phone, message, taboo, age, height, gender, weight, issue } = contactSupportSchema.parse(req.body);
+
+    const mailOptions = {
+      from: process.env.EMAIL_USER,
+      to: process.env.EMAIL_USER,
+      replyTo: email,
+      subject: "New Inquiry",
+      text: `You have received a new contact form submission:
+         \nName: ${name}
+         \nEmail: ${email}
+         \nPhone No.: ${phone}
+         \nTaboo: ${taboo}
+         \nAge: ${age}
+         \nHeight: ${height}
+         \nGender: ${gender}
+         \nWeight: ${weight}
+         \nIssue: ${issue},
+         \nMessage: ${message}`,
+      html: `<p>You have received a new contact form submission:</p>
+         <ul>
+           <li><strong>Name:</strong> ${name}</li>
+           <li><strong>Email:</strong> ${email}</li>
+           <li><strong>Phone No.:</strong> ${phone}</li>
+           <li><strong>Taboo:</strong> ${taboo}</li>
+           <li><strong>Age:</strong> ${age}</li>
+           <li><strong>Height:</strong> ${height}</li>
+           <li><strong>Gender:</strong> ${gender}</li>
+           <li><strong>Weight:</strong> ${weight}</li>
+           <li><strong>Issue:</strong> ${issue}</li>
+           <li><strong>Message:</strong> ${message}</li>
+         </ul>`
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    res.status(200).json({ success: true, message: 'Message sent successfully!' });
+
+  } catch (e) {
+    console.error('Error sending email:', e);
+
+    if (e instanceof z.ZodError) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: e.errors.map((err) => err.message),
+      });
+    }
     res.status(500).json({ success: false, message: 'Failed to send message' });
   }
 }
